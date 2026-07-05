@@ -1,6 +1,5 @@
 import { useMemo, useRef } from "react";
 import { usePersistTasks } from "./hooks/usePersistTasks"; // تأكد من المسار
-import type { Task } from "./types/task";
 
 function App() {
   // استخدام الـ Hook المخصص بدلاً من useState العادية
@@ -8,7 +7,7 @@ function App() {
   const newTaskRef = useRef<HTMLInputElement>(null);
 
   const handleToggleTask = (taskId: number) => {
-    setTasks((prevTasks) =>
+    setTasks((prevTasks: any[]) =>
       prevTasks.map((task) =>
         task.id === taskId ? { ...task, completed: !task.completed } : task
       )
@@ -16,14 +15,14 @@ function App() {
   };
 
   const handleDeleteTask = (taskId: number) => {
-    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+    setTasks((prevTasks: any[]) => prevTasks.filter((task) => task.id !== taskId));
   };
 
   const handleAddTask = () => {
     const text = newTaskRef.current?.value;
     if (!text || !text.trim()) return;
 
-    setTasks((prevTasks) => [
+    setTasks((prevTasks: any[]) => [
       ...prevTasks,
       { id: Date.now(), text: text.trim(), completed: false },
     ]);
@@ -34,7 +33,7 @@ function App() {
   };
 
   const remainingTasksCount = useMemo(
-    () => tasks.filter((t) => !t.completed).length,
+    () => tasks.filter((t: any) => !t.completed).length,
     [tasks]
   );
 
@@ -62,7 +61,7 @@ function App() {
         </div>
 
         <div className="space-y-4">
-          {tasks.map((task) => (
+          {tasks.map((task: any) => (
             <div
               key={task.id}
               className="flex items-center gap-4 p-4 border-2 border-black bg-white rounded-sm hover:shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all"
